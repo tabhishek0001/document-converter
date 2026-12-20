@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7fb"><meta name="description" content="Convert documents in your browser. Convert PDF, DOCX, TXT, Markdown, HTML and CSV files without uploading them.">
+<meta name="theme-color" content="#07865b"><meta name="description" content="Convert PDF, Word, TXT, Markdown, HTML and CSV documents online for free. Files are processed privately in your browser.">
+<link rel="canonical" href="https://tabhishek0001.github.io/document-converter/">
+<meta property="og:type" content="website"><meta property="og:title" content="Document Converter — Convert files privately"><meta property="og:description" content="Convert common document formats in your browser. Files stay on your device."><meta property="og:url" content="https://tabhishek0001.github.io/document-converter/"><meta name="twitter:card" content="summary">
 <title>Document Converter — Convert files privately</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +18,10 @@
 <script defer src="assets/js/app.js"></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="./"><span class="brand-mark">D</span><span>Document<span class="brand-light">Converter</span></span></a><nav><a href="#how-it-works">How it works</a><a href="#formats">Supported formats</a><button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button></nav></header>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-stack"><span class="brand-parent">DOC SANSAR</span><span class="brand-product">Document <span>Converter</span></span></span></a><nav><a href="#how-it-works">How it works</a><a href="#formats">Supported formats</a><a href="#tools">Tools</a><button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button></nav></header>
 <main>
 <section class="hero"><div class="eyebrow"><span class="dot"></span> PRIVATE BY DESIGN · NO SIGN-UP</div><h1>Documents, <span>converted.</span></h1><p class="hero-copy">Convert common document formats right in your browser. Your files stay on your device — nothing gets uploaded.</p></section>
-<section class="workspace">
+<section id="workspace" class="workspace">
 <div class="panel">
 <div class="panel-heading"><div><h2>Convert your files</h2><p>Choose one or more documents to get started.</p></div><span class="secure"><span>✓</span> On-device</span></div>
 <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose files or drop them here"><div class="upload-icon">↑</div><strong>Drop files here</strong><span>or <button id="browseBtn" class="text-btn" type="button">browse your device</button></span><small>PDF, DOCX, DOC, TXT, MD, HTML, CSV · Up to 25 MB per file</small><input id="fileInput" type="file" accept=".pdf,.docx,.doc,.txt,.md,.markdown,.html,.htm,.csv,text/plain,text/markdown,text/html,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden></div>
@@ -31,7 +33,15 @@
 <div class="trust-row"><div><span class="trust-icon">⌁</span><span><b>Files stay local</b><small>Processing happens in your browser</small></span></div><div><span class="trust-icon">✧</span><span><b>No account needed</b><small>Open the tool and start converting</small></span></div><div><span class="trust-icon">⌑</span><span><b>Batch conversion</b><small>Convert multiple files at once</small></span></div></div>
 </section>
 <section id="how-it-works" class="info-section"><div class="section-kicker">SIMPLE WORKFLOW</div><h2>Three steps. That's it.</h2><div class="steps"><article><span>01</span><h3>Add your documents</h3><p>Select files or drag and drop them into the upload area.</p></article><article><span>02</span><h3>Choose an output</h3><p>Pick PDF, Word, plain text, HTML or Markdown.</p></article><article><span>03</span><h3>Download</h3><p>Save converted files one by one or download them together.</p></article></div></section>
-<section id="formats" class="formats-section"><div class="section-kicker">FORMAT SUPPORT</div><h2>Common formats, covered.</h2><div class="format-grid"><div><b>PDF</b><span>Read text and export</span></div><div><b>DOCX / DOC</b><span>Extract and convert</span></div><div><b>TXT</b><span>Plain text conversion</span></div><div><b>MD</b><span>Markdown conversion</span></div><div><b>HTML</b><span>Web document conversion</span></div><div><b>CSV</b><span>Text and table content</span></div></div><p class="format-note">Legacy .doc files are not supported. Save them as .docx before converting. Scanned PDFs and image-only documents require OCR, which is not included.</p></section>
+<section id="formats" class="formats-section"><div class="section-kicker">FORMAT SUPPORT</div><h2>Common formats, covered.</h2><div class="format-grid"><div><b>PDF</b><span>Read text and export</span></div><div><b>DOCX</b><span>Extract and convert</span></div><div><b>TXT</b><span>Plain text conversion</span></div><div><b>MD</b><span>Markdown conversion</span></div><div><b>HTML</b><span>Web document conversion</span></div><div><b>CSV</b><span>Text and table content</span></div></div><p class="format-note">Legacy .doc files are not supported. Save them as .docx before converting. Scanned PDFs and image-only documents require OCR, which is not included.</p></section>
+<section id="tools" class="formats-section"><div class="section-kicker">QUICK CONVERSIONS</div><h2>Choose a document tool.</h2><div class="format-grid">
+<div><a href="tools/pdf-to-word/"><b>PDF to Word</b><span>Extract selectable PDF text</span></a></div>
+<div><a href="tools/word-to-pdf/"><b>Word to PDF</b><span>Create a clean PDF</span></a></div>
+<div><a href="tools/pdf-to-text/"><b>PDF to Text</b><span>Extract readable text</span></a></div>
+<div><a href="tools/markdown-to-html/"><b>Markdown to HTML</b><span>Convert Markdown files</span></a></div>
+<div><a href="tools/csv-to-html/"><b>CSV to HTML</b><span>Create HTML tables</span></a></div>
+<div><a href="tools/text-to-pdf/"><b>Text to PDF</b><span>Export plain text</span></a></div>
+</div></section>
 </main>
-<footer><a class="brand footer-brand" href="./"><span class="brand-mark">D</span><span>Document<span class="brand-light">Converter</span></span></a><p>Free document conversion. Your files are processed locally.</p><span>© <span id="year"></span> Document Converter</span></footer>
+<footer><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-stack"><span class="brand-parent">DOC SANSAR</span><span class="brand-product">Document <span>Converter</span></span></span></a><p>Doc Sansar · Free document conversion. Your files are processed locally.</p><span>© <span id="year"></span> Doc Sansar · Document Converter</span></footer>
 </body></html>
