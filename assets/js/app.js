@@ -3,9 +3,24 @@
 const $ = (id) => document.getElementById(id);
 const state = { files: [], results: [] };
 const allowed = new Set(['pdf','docx','doc','txt','md','markdown','html','htm','csv']);
+const toolModes = {
+ 'pdf-to-word': {output:'docx', extensions:['pdf'], accept:'.pdf,application/pdf'},
+ 'word-to-pdf': {output:'pdf', extensions:['docx'], accept:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'},
+ 'pdf-to-text': {output:'txt', extensions:['pdf'], accept:'.pdf,application/pdf'},
+ 'markdown-to-html': {output:'html', extensions:['md','markdown'], accept:'.md,.markdown,text/markdown'},
+ 'csv-to-html': {output:'html', extensions:['csv'], accept:'.csv,text/csv'},
+ 'text-to-pdf': {output:'pdf', extensions:['txt','md','markdown'], accept:'.txt,.md,.markdown,text/plain,text/markdown'}
+};
+const activeTool = new URLSearchParams(window.location.search).get('tool');
+const activeMode = toolModes[activeTool] || null;
 const maxSize = 25 * 1024 * 1024;
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 $('year').textContent = new Date().getFullYear();
+if (activeMode) {
+ $('outputFormat').value = activeMode.output;
+ $('fileInput').accept = activeMode.accept;
+ $('dropZone').querySelector('small').textContent = 'Supported input: ' + activeMode.extensions.map(x=>'.'+x).join(', ') + ' · Up to 25 MB per file';
+}
 const formatBytes = n => n < 1024 ? n + ' B' : n < 1048576 ? (n/1024).toFixed(1)+' KB' : (n/1048576).toFixed(2)+' MB';
 const ext = name => (name.split('.').pop() || '').toLowerCase();
 const baseName = name => name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g,'_').slice(0,100) || 'document';
@@ -30,7 +45,7 @@ function addFiles(list) {
  const accepted=[]; const rejected=[];
  for(const file of Array.from(list||[])) {
   const extension=ext(file.name);
-  if(!allowed.has(extension)){rejected.push(file.name+' (unsupported type)');continue;}
+  if(!allowed.has(extension) || (activeMode && !activeMode.extensions.includes(extension))){rejected.push(file.name+' (unsupported type for this tool)');continue;}
   if(file.size>maxSize){rejected.push(file.name+' (over 25 MB)');continue;}
   if(!state.files.some(f=>f.name===file.name&&f.size===file.size&&f.lastModified===file.lastModified)){accepted.push(file);}
  }
@@ -80,10 +95,31 @@ function markdownToHtml(md) {
  }).join('\n');
 }
 function inlineMarkdown(s){return escapeHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');}
+function parseCsvRows(source) {
+ const csv=String(source).replace(/^\uFEFF/,'');
+ const rows=[]; let row=[]; let field=''; let quoted=false;
+ for(let i=0;i<csv.length;i++) {
+  const char=csv[i];
+  if(quoted) {
+   if(char==='"' && csv[i+1]==='"'){field+='"';i++;}
+   else if(char==='"') quoted=false;
+   else field+=char;
+  } else if(char==='"' && field==='') quoted=true;
+  else if(char===','){row.push(field);field='';}
+  else if(char==='\n' || char==='\r') {
+   if(char==='\r' && csv[i+1]==='\n') i++;
+   row.push(field);field='';
+   if(row.some(cell=>cell.length)) rows.push(row);
+   row=[];
+  } else field+=char;
+ }
+ if(field.length || row.length){row.push(field);rows.push(row);}
+ return rows;
+}
 function csvToHtml(csv) {
- const rows=csv.split(/\r?\n/).filter(Boolean).map(line=>line.split(','));
+ const rows=parseCsvRows(csv);
  if(!rows.length)return '';
- return '<table border="1" cellpadding="5" cellspacing="0">'+rows.map((row,i)=>'<tr>'+row.map(cell=>'<'+(i===0?'th':'td')+'>'+escapeHtml(cell.trim().replace(/^"|"$/g,''))+'</'+(i===0?'th':'td')+'>').join('')+'</tr>').join('')+'</table>';
+ return '<table border="1" cellpadding="5" cellspacing="0">'+rows.map((row,i)=>'<tr>'+row.map(cell=>'<'+(i===0?'th':'td')+'>'+escapeHtml(cell.trim())+'</'+(i===0?'th':'td')+'>').join('')+'</tr>').join('')+'</table>';
 }
 async function makeBlob(doc,format) {
  if(format==='txt'||format==='md') return new Blob([doc.text],{type:'text/plain;charset=utf-8'});
